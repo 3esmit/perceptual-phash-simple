@@ -4,6 +4,7 @@
 pub use perceptual_core::Rgb;
 
 mod algorithm;
+mod dct;
 
 /// Fingerprint a packed RGB8 image with 1 to 1024 pixels on each axis.
 pub fn hash(image: &Rgb<'_>) -> Result<Vec<String>, &'static str> {
