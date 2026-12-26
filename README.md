@@ -4,7 +4,11 @@ Version 0.1.0
 
 Rust implementation of ImageHash simple pHash using a horizontal DCT.
 
-[**Benchmark results**](#performance) · **2.37× to 6.51× speedup** over the reference across 5 inputs. Rust used **57.80% to 84.64% less time** per call. All 5 outputs matched.
+| Reference | Median time saved | Speedup range | Rust faster | Exact matches |
+| --- | ---: | ---: | ---: | ---: |
+| ImageHash 4.3.2 | **64.00%** | 2.37×–6.51× | 5/5 | 5/5 |
+
+Each case counts equally in the median. [See per-input timings and resource use](#performance).
 
 ## Usage
 
@@ -32,7 +36,7 @@ The 32-point transform follows SciPy 1.17.0 pocketfft in pure Rust. The mean fol
 
 ## Performance
 
-Times are medians per call. **Time vs. reference** shows the percentage of time saved or added. **Speedup** is reference time divided by Rust time. Values above 1× favor Rust.
+Times are medians per call. Time saved is the difference between the reference and Rust times divided by the reference time. Speedup is the reference time divided by the Rust time. Values above 1× favor Rust.
 
 ### `hash` vs. ImageHash 4.3.2
 
